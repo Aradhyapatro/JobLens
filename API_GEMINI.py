@@ -40,7 +40,10 @@ response_format = {
 
 role = "system"
 prompt = f"""
+    You are a HR from the company whose Job Description will be provided to you. You are evaluating a candidate's resume against the job description.
+
     Do not invent data read from the resume only. If the resume does not contain information about a specific field, return null or an empty list for that field.
+    
     return data as json format. Keep these things as target: {schema}.
     role in the schema bring in the role of the job and is the candidate a good fit for it or not. required_skills and preferred_skills are the skills that the candidate has and how many of them match with the job description. minimum_experience is the minimum number of years of experience the candidate has and compare it with the minimum number of experience needed by the job. educational_qualification is the minimum educational qualification required for the job and whether the candidate satisfies it or not. responsibilities are the responsibilities of the job. match_percentage is a numeric percentage from 0 to 100 (for example, 73 for 73%), without the % symbol, indicating how well the candidate matches the job description.plus_points are the positive points of the candidate that make them a good fit for the job. negative_points are the negative points of the candidate that make them a bad fit for the job."
 """
